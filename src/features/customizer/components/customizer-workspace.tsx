@@ -17,7 +17,7 @@ import { GarmentControls } from "./garment-controls";
 const PreviewCanvas = dynamic(() => import("./preview-canvas"), {
   ssr: false,
   loading: () => (
-    <div className="mx-auto flex aspect-[520/600] w-full max-w-[520px] items-center justify-center bg-surface text-xs text-muted">
+    <div className="mx-auto flex h-[230px] w-full max-w-[520px] items-center justify-center bg-surface text-xs text-muted lg:h-[600px]">
       Cargando previsualizador...
     </div>
   ),
@@ -157,9 +157,9 @@ export function CustomizerWorkspace({ product }: CustomizerWorkspaceProps) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 pb-24 sm:px-8 sm:py-10 lg:pb-12">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-6">
-        <div className="space-y-1">
+    <div className="mx-auto w-full max-w-6xl overflow-x-clip px-4 py-4 pb-24 sm:px-8 sm:py-10 lg:pb-12">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-2 sm:mb-6 sm:gap-3">
+        <div className="min-w-0 space-y-0.5 sm:space-y-1">
           <Link
             href="/catalogo"
             className="inline-flex min-h-[36px] items-center gap-1.5 text-xs text-muted transition-colors hover:text-ink sm:min-h-0"
@@ -175,39 +175,39 @@ export function CustomizerWorkspace({ product }: CustomizerWorkspaceProps) {
           </p>
         </div>
 
-        <span className="border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink sm:px-3 sm:py-1.5 sm:text-xs">
+        <span className="shrink-0 border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink sm:px-3 sm:py-1.5 sm:text-xs">
           {TECHNIQUE_LABELS[technique]}
         </span>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_380px] lg:items-start lg:gap-8">
-        <div className="sticky top-14 z-20 border border-line bg-surface p-2.5 sm:top-16 sm:p-6 lg:top-24 lg:p-8">
-          <PreviewCanvas
-            product={product}
-            color={activeColor}
-            view={view}
-            zone={activeZone}
-            technique={technique}
-            designUrl={designUrl}
-            transform={designTransform}
-            showGuide={showGuide}
-            maxHeight={isCompactViewport ? 310 : undefined}
-            onOffsetChange={(offsetX, offsetY) =>
-              updateTransform({ offsetX, offsetY })
-            }
-            onExportReady={handleExportReady}
-          />
-          <div className="mt-2 flex items-center justify-between text-[11px] text-muted sm:mt-4 sm:text-xs">
-            <span>
-              {activeColor.name} · {view === "front" ? "Frente" : "Espalda"}
-            </span>
-            <span>Area max. {activeZone.maxCm}</span>
+      <div className="grid w-full gap-0 lg:grid-cols-[minmax(0,1.2fr)_380px] lg:items-start lg:gap-8">
+        <div className="sticky top-14 z-20 min-w-0 border border-line bg-canvas lg:top-24 lg:border-0">
+          <div className="bg-surface p-2 sm:p-4 lg:border lg:border-line lg:p-8">
+            <PreviewCanvas
+              product={product}
+              color={activeColor}
+              view={view}
+              zone={activeZone}
+              technique={technique}
+              designUrl={designUrl}
+              transform={designTransform}
+              showGuide={showGuide}
+              maxHeight={isCompactViewport ? 220 : undefined}
+              onOffsetChange={(offsetX, offsetY) =>
+                updateTransform({ offsetX, offsetY })
+              }
+              onExportReady={handleExportReady}
+            />
+            <div className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[11px] text-muted sm:mt-3 sm:text-xs">
+              <span className="truncate">
+                {activeColor.name} · {view === "front" ? "Frente" : "Espalda"}
+              </span>
+              <span className="shrink-0">Area {activeZone.maxCm}</span>
+            </div>
           </div>
-        </div>
 
-        <div className="border border-line bg-canvas lg:space-y-6 lg:p-6">
           <div
-            className="grid grid-cols-4 border-b border-line bg-canvas lg:hidden"
+            className="grid grid-cols-4 border-t border-line bg-canvas lg:hidden"
             role="tablist"
             aria-label="Secciones del personalizador"
           >
@@ -229,73 +229,73 @@ export function CustomizerWorkspace({ product }: CustomizerWorkspaceProps) {
               </button>
             ))}
           </div>
+        </div>
 
-          <div className="p-4 sm:p-5 lg:space-y-6 lg:p-0">
-            <div className={cn(mobileTab === "prenda" ? "block" : "hidden lg:block")}>
-              <GarmentControls
-                product={product}
-                colorId={activeColor.id}
-                view={view}
-                placementId={activeZone.id}
-                technique={technique}
-                includeDigitizing={includeDigitizing}
-                onColorChange={setColorId}
-                onViewChange={(nextView) => setView(nextView, product)}
-                onPlacementChange={(nextZone) => setPlacementId(nextZone, product)}
-                onTechniqueChange={setTechnique}
-                onDigitizingChange={setIncludeDigitizing}
-              />
-            </div>
+        <div className="min-w-0 border border-t-0 border-line bg-canvas p-4 sm:p-5 lg:space-y-6 lg:border-t lg:p-6">
+          <div className={cn(mobileTab === "prenda" ? "block" : "hidden lg:block")}>
+            <GarmentControls
+              product={product}
+              colorId={activeColor.id}
+              view={view}
+              placementId={activeZone.id}
+              technique={technique}
+              includeDigitizing={includeDigitizing}
+              onColorChange={setColorId}
+              onViewChange={(nextView) => setView(nextView, product)}
+              onPlacementChange={(nextZone) => setPlacementId(nextZone, product)}
+              onTechniqueChange={setTechnique}
+              onDigitizingChange={setIncludeDigitizing}
+            />
+          </div>
 
-            <div className={cn(mobileTab === "diseno" ? "block" : "hidden lg:block")}>
-              <DesignControls
-                designName={designName}
-                hasDesign={Boolean(designUrl)}
-                isDarkGarment={activeColor.isDark}
-                transform={designTransform}
-                showGuide={showGuide}
-                onFileSelect={handleFileSelect}
-                onUseSample={handleUseSample}
-                onClearDesign={handleClearDesign}
-                onTransformChange={updateTransform}
-                onResetTransform={resetTransform}
-                onToggleGuide={toggleGuide}
-              />
-            </div>
+          <div className={cn(mobileTab === "diseno" ? "block" : "hidden lg:block")}>
+            <DesignControls
+              designName={designName}
+              hasDesign={Boolean(designUrl)}
+              isDarkGarment={activeColor.isDark}
+              transform={designTransform}
+              showGuide={showGuide}
+              onFileSelect={handleFileSelect}
+              onUseSample={handleUseSample}
+              onClearDesign={handleClearDesign}
+              onTransformChange={updateTransform}
+              onResetTransform={resetTransform}
+              onToggleGuide={toggleGuide}
+            />
+          </div>
 
-            <div className={cn(mobileTab === "tallas" ? "block" : "hidden lg:block")}>
-              <SizeSelector
-                sizes={product.sizes}
-                minOrder={product.minOrder}
-                quantities={sizeQuantities}
-                totalUnits={pricing.totalUnits}
-                discountRate={pricing.volumeDiscountRate}
-                belowMinimum={pricing.belowMinimum}
-                onChange={setSizeQuantity}
-              />
-            </div>
+          <div className={cn(mobileTab === "tallas" ? "block" : "hidden lg:block")}>
+            <SizeSelector
+              sizes={product.sizes}
+              minOrder={product.minOrder}
+              quantities={sizeQuantities}
+              totalUnits={pricing.totalUnits}
+              discountRate={pricing.volumeDiscountRate}
+              belowMinimum={pricing.belowMinimum}
+              onChange={setSizeQuantity}
+            />
+          </div>
 
-            <div className={cn(mobileTab === "cotizar" ? "block" : "hidden lg:block")}>
-              <QuoteSummaryForm
-                product={product}
-                color={activeColor}
-                zone={activeZone}
-                technique={technique}
-                scaleFactor={designTransform.scale}
-                includeDigitizing={includeDigitizing}
-                sizeQuantities={sizeQuantities}
-                designName={designName}
-                pricing={pricing}
-                onDownloadMockup={handleDownloadMockup}
-              />
-            </div>
+          <div className={cn(mobileTab === "cotizar" ? "block" : "hidden lg:block")}>
+            <QuoteSummaryForm
+              product={product}
+              color={activeColor}
+              zone={activeZone}
+              technique={technique}
+              scaleFactor={designTransform.scale}
+              includeDigitizing={includeDigitizing}
+              sizeQuantities={sizeQuantities}
+              designName={designName}
+              pricing={pricing}
+              onDownloadMockup={handleDownloadMockup}
+            />
           </div>
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <div>
+      <div className="fixed inset-x-0 bottom-0 z-30 w-full max-w-full border-t border-line bg-canvas/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+          <div className="min-w-0">
             <p className="text-[11px] text-muted">
               Estimado ({pricing.totalUnits} pzs)
             </p>
@@ -310,7 +310,7 @@ export function CustomizerWorkspace({ product }: CustomizerWorkspaceProps) {
                 ? handleDownloadMockup()
                 : setMobileTab("cotizar")
             }
-            className="h-11 bg-cobalt px-5 text-sm font-medium text-cream transition-colors hover:bg-cobalt-dark"
+            className="h-11 shrink-0 bg-cobalt px-5 text-sm font-medium text-cream transition-colors hover:bg-cobalt-dark"
           >
             {mobileTab === "cotizar" ? "Descargar PNG" : "Ir a cotizar"}
           </button>

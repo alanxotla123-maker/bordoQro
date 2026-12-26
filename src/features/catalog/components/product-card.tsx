@@ -20,17 +20,19 @@ export function ProductCard({ product }: ProductCardProps) {
     product.colors.find((c) => c.id === selectedColorId) ?? product.colors[0];
 
   return (
-    <article className="group flex flex-col border border-line bg-canvas transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/30">
+    <article className="group flex min-w-0 flex-col border border-line bg-canvas transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/30">
       <Link
         href={`/cotizar/${product.slug}`}
-        className="relative flex aspect-[4/5] items-center justify-center bg-surface p-5 sm:p-8"
+        className="relative block aspect-[4/5] w-full overflow-hidden bg-surface"
       >
-        <GarmentPreviewSvg
-          silhouette={product.silhouette}
-          colorHex={activeColor?.hex ?? "#eeece1"}
-          isDark={activeColor?.isDark}
-          className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+        <div className="absolute inset-0 flex items-center justify-center p-5 sm:p-8">
+          <GarmentPreviewSvg
+            silhouette={product.silhouette}
+            colorHex={activeColor?.hex ?? "#eeece1"}
+            isDark={activeColor?.isDark}
+            className="h-full w-full max-w-full transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </div>
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">

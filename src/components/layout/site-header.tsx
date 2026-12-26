@@ -4,8 +4,8 @@ import { assetPath } from "@/lib/asset-path";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-8">
+    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip border-b border-line bg-canvas/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-8">
         <Link
           href="/"
           className="flex min-h-[44px] shrink-0 items-center"

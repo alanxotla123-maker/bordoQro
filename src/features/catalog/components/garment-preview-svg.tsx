@@ -29,13 +29,13 @@ export function GarmentPreviewSvg({
   const geometry = getGarmentGeometry(silhouette, view);
   const strokeColor = isDark
     ? "rgba(255,255,255,0.16)"
-    : "rgba(17,19,26,0.14)";
+    : "rgba(17,19,26,0.22)";
   const seamColor = isDark
     ? "rgba(255,255,255,0.12)"
-    : "rgba(17,19,26,0.10)";
+    : "rgba(17,19,26,0.14)";
   const shadeColor = isDark
     ? "rgba(255,255,255,0.06)"
-    : "rgba(17,19,26,0.06)";
+    : "rgba(17,19,26,0.08)";
   const markSrc = assetPath(
     isDark
       ? "/brand/bordo-wordmark-cream.png"
@@ -45,6 +45,7 @@ export function GarmentPreviewSvg({
   return (
     <svg
       viewBox={`0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`}
+      preserveAspectRatio="xMidYMid meet"
       className={className}
       role="img"
       aria-label="Vista previa de prenda"

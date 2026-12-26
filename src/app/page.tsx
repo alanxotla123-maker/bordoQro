@@ -32,9 +32,9 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
-          <div className="space-y-5 sm:space-y-6">
+      <section className="overflow-x-clip border-b border-line">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-20">
+          <div className="min-w-0 space-y-5 sm:space-y-6">
             <img
               src={assetPath("/brand/bordo-wordmark-blue.png")}
               alt="Bordo."
@@ -76,17 +76,19 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_0.42fr] sm:gap-4">
-            <div className="flex aspect-square items-center justify-center border border-line bg-surface p-5 sm:aspect-[4/5] sm:p-8">
-              <GarmentPreviewSvg
-                silhouette="tshirt"
-                colorHex="#081cb1"
-                isDark
-                accentMark
-                className="h-full w-full"
-              />
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_0.42fr] sm:gap-4">
+            <div className="relative aspect-square w-full overflow-hidden border border-line bg-surface sm:aspect-[4/5]">
+              <div className="absolute inset-0 flex items-center justify-center p-5 sm:p-8">
+                <GarmentPreviewSvg
+                  silhouette="tshirt"
+                  colorHex="#081cb1"
+                  isDark
+                  accentMark
+                  className="max-h-full max-w-full"
+                />
+              </div>
             </div>
-            <div className="flex flex-row items-center justify-between gap-4 bg-cobalt p-4 text-cream sm:flex-col sm:items-stretch sm:justify-between sm:p-5">
+            <div className="flex min-w-0 flex-row items-center justify-between gap-4 bg-cobalt p-4 text-cream sm:flex-col sm:items-stretch sm:justify-between sm:p-5">
               <img
                 src={assetPath("/brand/bordo-wordmark-cream.png")}
                 alt="Bordo."

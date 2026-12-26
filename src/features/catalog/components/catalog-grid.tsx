@@ -28,9 +28,9 @@ export function CatalogGrid({ products }: CatalogGridProps) {
       : products.filter((item) => item.category === category);
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="w-full min-w-0 space-y-6 sm:space-y-8">
       <div
-        className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto border-b border-line px-4 pb-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-5"
+        className="no-scrollbar flex gap-2 overflow-x-auto border-b border-line pb-4 sm:flex-wrap sm:overflow-visible sm:pb-5"
         role="tablist"
         aria-label="Filtrar prendas por categoria"
       >
