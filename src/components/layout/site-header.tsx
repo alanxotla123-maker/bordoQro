@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { buttonClasses } from "@/components/ui/button";
+import { assetPath } from "@/lib/asset-path";
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-8">
+        <Link
+          href="/"
+          className="flex min-h-[44px] shrink-0 items-center"
+          aria-label="Bordo inicio"
+        >
+          <img
+            src={assetPath("/brand/bordo-wordmark-blue.png")}
+            alt="Bordo."
+            className="h-5 w-auto sm:h-6"
+          />
+        </Link>
+
+        <nav className="flex items-center gap-3 text-sm sm:gap-6">
+          <Link
+            href="/catalogo"
+            className="inline-flex min-h-[44px] items-center px-1 text-muted transition-colors hover:text-ink"
+          >
+            Catalogo
+          </Link>
+          <Link
+            href="/cotizar/playera-heavyweight"
+            className={buttonClasses({
+              size: "sm",
+              className: "h-10 whitespace-nowrap px-3.5 sm:h-9",
+            })}
+          >
+            <span className="sm:hidden">Cotizar</span>
+            <span className="hidden sm:inline">Cotizar prenda</span>
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
