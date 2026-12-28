@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
-import { GarmentPreviewSvg } from "@/features/catalog/components/garment-preview-svg";
 import { ProductCard } from "@/features/catalog/components/product-card";
 import { getFeaturedProducts } from "@/features/catalog/utils/catalog.utils";
 import { assetPath } from "@/lib/asset-path";
@@ -77,15 +76,21 @@ export default function HomePage() {
           </div>
 
           <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_0.42fr] sm:gap-4">
-            <div className="relative aspect-square w-full overflow-hidden border border-line bg-surface sm:aspect-[4/5]">
-              <div className="absolute inset-0 flex items-center justify-center p-5 sm:p-8">
-                <GarmentPreviewSvg
-                  silhouette="tshirt"
-                  colorHex="#081cb1"
-                  isDark
-                  accentMark
-                  className="max-h-full max-w-full"
-                />
+            <div className="relative aspect-square w-full overflow-hidden border border-line bg-surface">
+              <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6">
+                <div className="relative h-full w-full">
+                  <img
+                    src={assetPath("/mockups/playera-heavyweight/azul-bordo-front.webp")}
+                    alt="Playera Azul Bordo"
+                    className="h-full w-full object-contain drop-shadow-[0_14px_22px_rgba(17,19,26,0.16)]"
+                  />
+                  <img
+                    src={assetPath("/brand/bordo-wordmark-cream.png")}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[35%] left-[53%] w-[14%] opacity-95"
+                  />
+                </div>
               </div>
             </div>
             <div className="flex min-w-0 flex-row items-center justify-between gap-4 bg-cobalt p-4 text-cream sm:flex-col sm:items-stretch sm:justify-between sm:p-5">

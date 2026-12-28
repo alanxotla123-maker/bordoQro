@@ -17,7 +17,7 @@ import { GarmentControls } from "./garment-controls";
 const PreviewCanvas = dynamic(() => import("./preview-canvas"), {
   ssr: false,
   loading: () => (
-    <div className="mx-auto flex h-[230px] w-full max-w-[520px] items-center justify-center bg-surface text-xs text-muted lg:h-[600px]">
+    <div className="mx-auto flex h-[220px] w-full max-w-[560px] items-center justify-center bg-surface text-xs text-muted lg:h-[560px]">
       Cargando previsualizador...
     </div>
   ),

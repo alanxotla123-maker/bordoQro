@@ -3,7 +3,7 @@ import type {
   GarmentView,
 } from "@/features/catalog/types/catalog.types";
 
-export const CANVAS_WIDTH = 520;
+export const CANVAS_WIDTH = 600;
 export const CANVAS_HEIGHT = 600;
 
 export interface GarmentGeometry {

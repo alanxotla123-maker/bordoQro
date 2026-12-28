@@ -60,8 +60,8 @@ export default function PreviewCanvas({
   const [stageScale, setStageScale] = useState<number | null>(null);
 
   const designImage = useHtmlImage(designUrl);
-  const mockupUrl = color.mockupImages?.[view] ?? null;
-  const mockupImage = useHtmlImage(mockupUrl);
+  const mockupPath = color.mockupImages?.[view] ?? null;
+  const mockupImage = useHtmlImage(mockupPath ? assetPath(mockupPath) : null);
   const stitchImage = useHtmlImage(assetPath("/textures/stitch.png"));
 
   useEffect(() => {
@@ -139,7 +139,7 @@ export default function PreviewCanvas({
   return (
     <div
       ref={containerRef}
-      className="mx-auto flex w-full min-w-0 max-w-[520px] justify-center overflow-hidden"
+      className="mx-auto flex w-full min-w-0 max-w-[560px] justify-center overflow-hidden"
     >
       {stageScale === null ? (
         <div
@@ -171,6 +171,9 @@ export default function PreviewCanvas({
                 y={0}
                 width={CANVAS_WIDTH}
                 height={CANVAS_HEIGHT}
+                shadowColor="rgba(17,19,26,0.16)"
+                shadowBlur={22}
+                shadowOffsetY={10}
               />
             ) : (
               <Group>
