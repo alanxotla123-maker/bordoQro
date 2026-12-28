@@ -21,6 +21,9 @@ export function SiteFooter() {
           <Link href="/catalogo" className="transition-colors hover:text-cream">
             Catalogo
           </Link>
+          <Link href="/trabajos" className="transition-colors hover:text-cream">
+            Trabajos
+          </Link>
           <Link
             href="/cotizar/playera-heavyweight"
             className="transition-colors hover:text-cream"

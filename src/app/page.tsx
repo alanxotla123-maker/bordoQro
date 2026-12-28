@@ -3,7 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
 import { ProductCard } from "@/features/catalog/components/product-card";
 import { getFeaturedProducts } from "@/features/catalog/utils/catalog.utils";
+import { PORTFOLIO_ITEMS } from "@/features/portfolio/data/portfolio";
 import { assetPath } from "@/lib/asset-path";
+import { mediaUrl } from "@/lib/media-storage";
 
 const STEPS = [
   {
@@ -135,6 +137,46 @@ export default function HomePage() {
           {featured.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
+            <div className="space-y-1">
+              <p className="text-xs font-semibold tracking-wider text-cobalt uppercase">
+                Portafolio
+              </p>
+              <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                Trabajos realizados
+              </h2>
+            </div>
+            <Link
+              href="/trabajos"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobalt-dark"
+            >
+              Ver galeria completa
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {PORTFOLIO_ITEMS.slice(0, 4).map((item) => (
+              <Link
+                key={item.id}
+                href="/trabajos"
+                aria-label={item.title}
+                className="group relative block aspect-[4/5] w-full overflow-hidden border border-line bg-canvas"
+              >
+                <img
+                  src={mediaUrl(item.key)}
+                  alt={item.title}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
